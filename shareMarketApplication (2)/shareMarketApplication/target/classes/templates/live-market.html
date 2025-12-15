@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+</head>
+
+<body>
+
+	<div align="center">
+		<table border="1">
+			<thead>
+				<tr>
+					<th>Id</th>
+					<th>Company Name</th>
+					<th>Price</th>
+					<th>Indicator</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="stockPrice:${listOfStockprice}">
+					<td th:text="${stockPrice.companyId}"></td>
+					<td th:text="${stockPrice.companyName}"></td>
+					<td th:text="${stockPrice.price}"></td>
+					<td>
+						<div class="actionButtonContainer">
+							<a th:href="@{/showFormForUpdate/{id}(id=${stockPrice.companyId})}"><button>Add
+									price</button></a>
+						</div>
+</body>
+
+</html>
